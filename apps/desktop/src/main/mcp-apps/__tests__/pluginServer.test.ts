@@ -99,7 +99,9 @@ describe('plugin virtual App server', () => {
       plugin: { instance: grant.instance, revision: grant.revision, domains: ['https://api.example.com'],
         assertCurrent() {} } as AppServerConfig['plugin'] };
     const authorizeTool = vi.fn(async () => { throw new Error('Agent approval must not run'); });
-    const host = new McpAppsHost({ owner: () => owner, config: () => undefined,
+    const host = new McpAppsHost({
+      localPluginEnvironment: () => undefined,
+      owner: () => owner, config: () => undefined,
       readCard: vi.fn(), writeCard: vi.fn(), sendMessage: vi.fn(), authorizeTool,
       connection: () => ({ tools: async () => (await client.listTools()).tools, getClient: async () => client,
         resource: async (uri: string) => ({ result: await client.readResource({ uri }), meta: {} }),
@@ -130,7 +132,9 @@ describe('plugin virtual App server', () => {
     const config: AppServerConfig = { id: 'plugin-source', url: '', transport: 'in-process',
       plugin: { instance: 'demo', revision: 'v1' } as AppServerConfig['plugin'] };
     const authorizeTool = vi.fn(async () => { throw new Error('Agent approval must not run'); });
-    const host = new McpAppsHost({ owner: () => owner, config: () => undefined,
+    const host = new McpAppsHost({
+      localPluginEnvironment: () => undefined,
+      owner: () => owner, config: () => undefined,
       connection: () => ({ tools: async () => (await client.listTools()).tools, getClient: async () => client }) as AppConnection,
       authorizeTool, readCard: vi.fn(), writeCard: vi.fn(), sendMessage: vi.fn() });
     const args = { attachment: { name: 'input.pdf', size: 5, mimeType: 'application/pdf' } };

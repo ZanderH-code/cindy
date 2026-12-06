@@ -136,7 +136,7 @@ export interface LocalPluginEnvironment {
 }
 
 export interface McpAppsHostDeps {
-  localPluginEnvironment?(caller: string): LocalPluginEnvironment | undefined;
+  localPluginEnvironment(caller: string): LocalPluginEnvironment | undefined;
   pluginFiles?: PluginFileAccess;
   owner(): object | undefined;
   config(id: string): AppServerConfig | undefined;
@@ -657,7 +657,7 @@ export class McpAppsHost {
       signal.throwIfAborted();
       const { toolInfo: _untrustedToolInfo, cindy: _untrustedCindy, ...environmentContext } = hostContext;
       const localEnvironment = config.plugin && caller.startsWith('renderer:')
-        ? this.deps.localPluginEnvironment?.(caller) : undefined;
+        ? this.deps.localPluginEnvironment(caller) : undefined;
       const context: McpUiHostContext = {
         ...environmentContext,
         ...(resourceBinding?.projectContext || localEnvironment ? {
